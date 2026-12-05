@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b55"><title>Valkrow Market</title>
+<style>
+:root{--blue:#102b55;--blue2:#1d5fae;--gold:#d9b45b;--ink:#17243a;--muted:#6b7890;--bg:#f5f8fd;--line:#e3e9f2;--white:#fff;--green:#eaf2fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:700}.primary{background:var(--blue2);color:#fff}.dark{background:var(--blue);color:#fff}.soft{background:#edf2f9;color:var(--blue)}.gold{color:var(--gold)}.outline{background:#fff;border:1px solid var(--line);color:var(--ink)}.danger{background:#fff0f0;color:#a12e2e}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:13px 14px;background:#fff;color:var(--ink);outline-color:var(--blue2)}textarea{min-height:90px;resize:vertical}label{display:block;font-size:13px;font-weight:750;margin:13px 0 6px}.hidden{display:none!important}
+header{height:66px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1120px)/2));position:sticky;top:0;z-index:4;box-shadow:0 3px 18px #102b5518}.logo{font-weight:900;font-size:20px;letter-spacing:-.5px}.logo span{color:var(--gold)}.head-actions{display:flex;gap:8px;align-items:center}.head-actions button{padding:9px 12px}
+#auth{min-height:calc(100vh - 66px);display:flex;align-items:center;justify-content:center;padding:26px 15px;background:radial-gradient(circle at 90% 5%,#e6eefb,transparent 44%)}.auth-card{width:min(100%,470px);background:white;border:1px solid var(--line);border-radius:23px;padding:27px;box-shadow:0 18px 60px #102b5514}.mark{width:50px;height:50px;background:var(--blue);color:var(--gold);display:grid;place-items:center;border-radius:15px;font-weight:900;font-size:25px}.eyebrow{font-size:11px;letter-spacing:1.8px;font-weight:900;color:var(--blue2);text-transform:uppercase;margin-top:18px}.auth-card h1{font-size:31px;line-height:1.1;color:var(--blue);margin:7px 0}.rule{height:4px;width:58px;background:var(--gold);border-radius:5px;margin:17px 0}.muted{color:var(--muted)}.auth-card p{color:var(--muted)}.tabs{display:flex;gap:8px;margin:19px 0}.tabs button{flex:1;background:#edf2f9;color:#33445e}.tabs button.active{background:var(--blue);color:#fff}.full{width:100%;margin-top:16px}.message{font-size:13px;color:#a15c08;min-height:20px;margin-top:9px}.smallprint{font-size:11px;margin-top:18px}
+#app{display:none;max-width:1120px;margin:auto;padding:24px 18px 65px}.hero{border-radius:22px;padding:30px;background:linear-gradient(120deg,var(--blue),#1d5fae);color:white}.hero .eyebrow{color:var(--gold);margin:0}.hero h1{font-size:clamp(28px,5vw,43px);line-height:1.1;letter-spacing:-1px;margin:9px 0}.hero p{color:#e2eaf6;max-width:580px}.searchrow{display:flex;gap:9px;max-width:680px;margin-top:20px}.searchrow input{border:0;min-width:0}.searchrow button{background:var(--gold);color:var(--blue)}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:28px 0 13px}.sectionhead h2{font-size:23px;margin:0}.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 13px}.filter{white-space:nowrap;background:#fff;border:1px solid var(--line);color:#4c5a70;padding:8px 14px;border-radius:99px}.filter.active{background:#eaf2fc;border-color:var(--gold);color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.bizcard,.panel,.dashpanel{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden}.bizcover{height:115px;display:grid;place-items:center;background:linear-gradient(135deg,#e8eff9,#cbdcf2);font-size:43px}.bizbody{padding:16px}.bizbody h3{margin:5px 0;font-size:17px}.bizbody p{font-size:13px;color:var(--muted);min-height:39px;margin:7px 0 14px}.meta{font-size:11px;color:var(--blue2);font-weight:800}.cardbuttons{display:flex;gap:8px}.cardbuttons button{flex:1;padding:10px 8px;font-size:12px}.empty{grid-column:1/-1;text-align:center;padding:35px;background:#fff;border:1px dashed #cbd5e1;border-radius:16px;color:var(--muted)}
+.dashpanel{padding:20px;margin-top:26px}.dashhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.dashhead h2{margin:0}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0}.stat{background:#f4f7fc;border-radius:13px;padding:13px}.stat b{display:block;font-size:22px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.formgrid .span2{grid-column:1/-1}.dashlist{display:grid;gap:10px;margin-top:14px}.dashitem{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}.dashitem small{display:block;color:var(--muted)}.saved{color:var(--gold)}
+.modal{position:fixed;inset:0;background:#07111dcc;z-index:10;display:none;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modalbox{width:min(100%,490px);max-height:92vh;overflow:auto;background:#fff;border-radius:19px;padding:22px}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.modalhead button{padding:7px 11px;background:#edf2f9}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;padding:12px 18px;border-radius:12px;z-index:20;box-shadow:0 8px 25px #0002;display:none;max-width:90%;text-align:center}.toast.show{display:block}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:25px 20px}.statrow{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:500px){header{height:60px;padding:0 13px}.logo{font-size:18px}.head-actions button{font-size:11px;padding:8px}.grid{grid-template-columns:1fr}.searchrow{flex-direction:column}.searchrow button{width:100%}.auth-card{padding:22px}.formgrid{grid-template-columns:1fr}.formgrid .span2{grid-column:auto}.stat{padding:10px 8px}.stat b{font-size:19px}#app{padding:17px 13px 55px}}
+</style></head>
+<body>
+<header><div class="logo">Valkrow<span> Market</span></div><div class="head-actions"><button id="navDash" class="soft hidden">My dashboard</button><button id="navLogout" class="outline hidden">Log out</button></div></header>
+
+<section id="auth">
+ <div class="auth-card">
+  <div class="mark">V</div><div class="eyebrow">Welcome to</div><h1>Valkrow Market</h1><div class="rule"></div>
+  <p>Discover Ghanaian businesses, products and services — all in one place. Create an account or sign in to enter the marketplace.</p>
+  <div class="tabs"><button id="loginTab" class="active" type="button">Log in</button><button id="signupTab" type="button">Create account</button></div>
+  <form id="authForm" novalidate>
+   <div id="nameWrap" class="hidden"><label for="fullName">Full name</label><input id="fullName" autocomplete="name" placeholder="Your name"></div>
+   <label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+   <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+   <div id="roleWrap" class="hidden"><label for="role">I want to join as</label><select id="role"><option value="customer">Customer — discover businesses</option><option value="business">Business owner — list my business</option></select></div>
+   <button class="primary full" id="authSubmit" type="submit">Log in</button><div id="authMessage" class="message" role="status"></div>
+  </form>
+  <div class="smallprint muted">Prototype account: details are saved only in this browser on this device. Do not use a password you use elsewhere. Real secure sign-in will be connected before launch.</div>
+ </div>
+</section>
+
+<main id="app">
+ <section class="hero"><div class="eyebrow">Your marketplace. Your community.</div><h1>Find what you need. Support businesses around you.</h1><p>Explore local shops, services and independent businesses. Compare what they offer and contact them directly.</p><div class="searchrow"><input id="search" placeholder="Search businesses, products or locations…" aria-label="Search"><button id="searchBtn">Search</button></div></section>
+ <div class="sectionhead"><div><div class="eyebrow">Explore</div><h2>Discover businesses</h2></div><span id="listingCount" class="muted"></span></div>
+ <div class="filters" id="filters"><button class="filter active" data-cat="All">All</button><button class="filter" data-cat="Food">Food</button><button class="filter" data-cat="Fashion">Fashion</button><button class="filter" data-cat="Beauty">Beauty</button><button class="filter" data-cat="Electronics">Electronics</button><button class="filter" data-cat="Services">Services</button></div>
+ <section class="grid" id="businessGrid"></section>
+ <section id="dashboard" class="dashpanel hidden">
+  <div class="dashhead"><div><div class="eyebrow">Your workspace</div><h2 id="dashTitle">My dashboard</h2><div class="muted" id="dashSubtitle">Manage your activity on Valkrow Market.</div></div><button class="outline" id="closeDash">Close</button></div>
+  <div class="statrow"><div class="stat"><b id="myListingCount">0</b><span>My listings</span></div><div class="stat"><b id="savedCount">0</b><span>Saved businesses</span></div><div class="stat"><b id="accountType">Customer</b><span>Account type</span></div></div>
+  <div id="ownerArea" class="hidden">
+   <div class="sectionhead"><h2>Create a business listing</h2></div>
+   <form id="businessForm">
+    <div class="formgrid">
+     <div class="span2"><label for="bizName">Business name *</label><input id="bizName" required placeholder="e.g. Ama's Kitchen"></div>
+     <div><label for="bizCategory">Category *</label><select id="bizCategory"><option>Food</option><option>Fashion</option><option>Beauty</option><option>Electronics</option><option>Services</option></select></div>
+     <div><label for="bizArea">Town / area *</label><input id="bizArea" required placeholder="e.g. Osu, Accra"></div>
+     <div class="span2"><label for="bizDescription">What do you offer? *</label><textarea id="bizDescription" required placeholder="Describe your products or services"></textarea></div>
+     <div><label for="bizPhone">WhatsApp number</label><input id="bizPhone" inputmode="tel" placeholder="233…"></div>
+     <div><label for="bizEmoji">Listing icon</label><select id="bizEmoji"><option>🏪</option><option>🍲</option><option>👗</option><option>💇</option><option>📱</option><option>🛠️</option><option>🧁</option></select></div>
+    </div><button class="primary full" type="submit">Publish demo listing</button>
+   </form>
+   <div class="sectionhead"><h2>My business listings</h2></div><div id="myBusinesses" class="dashlist"></div>
+  </div>
+  <div id="customerArea"><div class="sectionhead"><h2>Saved businesses</h2></div><div id="savedBusinesses" class="dashlist"></div></div>
+ </section>
+ <footer>© 2026 Valkrow Market · A home for Ghanaian businesses</footer>
+</main>
+<div id="detailModal" class="modal"><div class="modalbox"><div class="modalhead"><h2 id="detailTitle">Business</h2><button id="detailClose">✕</button></div><div id="detailContent"></div></div></div>
+<div id="toast" class="toast"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const STORE="valkrow_market_prototype_v2";
+const seed=[
+{id:"s1",name:"Accra Fresh Bites",category:"Food",area:"Accra",description:"Homemade meals, snacks and small-event catering. Freshly prepared with care.",phone:"233200000001",emoji:"🍲",owner:"demo"},
+{id:"s2",name:"Kente & Co.",category:"Fashion",area:"Tema",description:"African print clothing and made-to-measure pieces for everyday and special occasions.",phone:"233200000002",emoji:"🧵",owner:"demo"},
+{id:"s3",name:"Glow Studio",category:"Beauty",area:"East Legon",description:"Beauty, nails and personal-care appointments in a welcoming studio.",phone:"233200000003",emoji:"✨",owner:"demo"},
+{id:"s4",name:"FixRight Services",category:"Services",area:"Madina",description:"Home repairs, maintenance and practical help for homes and small offices.",phone:"233200000004",emoji:"🛠️",owner:"demo"},
+{id:"s5",name:"Sweet Crumbs GH",category:"Food",area:"Dansoman",description:"Cakes, pastries and sweet treats for birthdays and every occasion.",phone:"233200000005",emoji:"🧁",owner:"demo"},
+{id:"s6",name:"The Style Rack",category:"Fashion",area:"Osu",description:"Everyday outfits, accessories and wardrobe essentials.",phone:"233200000006",emoji:"👗",owner:"demo"},
+{id:"s7",name:"Mobile Hub Accra",category:"Electronics",area:"Circle",description:"Mobile phone accessories and everyday tech essentials.",phone:"233200000007",emoji:"📱",owner:"demo"}
+];
+let state=load(),mode="login",category="All";
+function load(){try{let x=JSON.parse(localStorage.getItem(STORE));if(x&&Array.isArray(x.users)&&Array.isArray(x.businesses))return x}catch(e){}return{users:[],businesses:seed,saved:{}}}
+function persist(){localStorage.setItem(STORE,JSON.stringify(state))}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2400)}
+function setMode(m){mode=m;$("loginTab").classList.toggle("active",m==="login");$("signupTab").classList.toggle("active",m==="signup");$("nameWrap").classList.toggle("hidden",m!=="signup");$("roleWrap").classList.toggle("hidden",m!=="signup");$("authSubmit").textContent=m==="signup"?"Create account":"Log in";$("authMessage").textContent="";$("password").autocomplete=m==="signup"?"new-password":"current-password"}
+$("loginTab").addEventListener("click",()=>setMode("login"));$("signupTab").addEventListener("click",()=>setMode("signup"));
+function current(){return state.users.find(u=>u.id===state.currentUser)||null}
+function enter(user){state.currentUser=user.id;persist();$("auth").style.display="none";$("app").style.display="block";$("navDash").classList.remove("hidden");$("navLogout").classList.remove("hidden");render();toast("Welcome to Valkrow Market, "+user.name.split(" ")[0]+"!")}
+$("authForm").addEventListener("submit",e=>{
+ e.preventDefault();let email=$("email").value.trim().toLowerCase(),password=$("password").value;
+ if(!email||!email.includes("@")){$("authMessage").textContent="Please enter a valid email address.";return}
+ if(password.length<6){$("authMessage").textContent="Password must be at least 6 characters.";return}
+ if(mode==="signup"){
+  let name=$("fullName").value.trim();if(name.length<2){$("authMessage").textContent="Please enter your name.";return}
+  if(state.users.some(u=>u.email===email)){$("authMessage").textContent="An account with this email already exists. Please log in.";return}
+  let user={id:"u"+Date.now(),name,email,password,role:$("role").value};state.users.push(user);persist();enter(user);
+ }else{
+  let user=state.users.find(u=>u.email===email&&u.password===password);
+  if(!user){$("authMessage").textContent="We couldn't find that demo account. Create an account first, or check your details.";return}
+  enter(user)
+ }
+});
+function logout(){state.currentUser=null;persist();$("app").style.display="none";$("auth").style.display="flex";$("navDash").classList.add("hidden");$("navLogout").classList.add("hidden");$("dashboard").classList.add("hidden");$("authForm").reset();setMode("login")}
+$("navLogout").onclick=logout;
+function savedIds(){let u=current();return u?(state.saved[u.id]||[]):[]}
+function renderListings(){
+ let q=$("search").value.trim().toLowerCase();
+ let items=state.businesses.filter(b=>(category==="All"||b.category===category)&&(!q||[b.name,b.category,b.area,b.description].join(" ").toLowerCase().includes(q)));
+ $("listingCount").textContent=items.length+" businesses";
+ $("businessGrid").innerHTML=items.length?items.map(b=>{let isSaved=savedIds().includes(b.id);return `<article class="bizcard"><div class="bizcover">${esc(b.emoji||"🏪")}</div><div class="bizbody"><span class="meta">${esc(b.category)} · ${esc(b.area)}</span><h3>${esc(b.name)}</h3><p>${esc(b.description)}</p><div class="cardbuttons"><button class="primary" data-action="details" data-id="${esc(b.id)}">View details</button><button class="outline ${isSaved?"saved":""}" data-action="save" data-id="${esc(b.id)}">${isSaved?"★ Saved":"☆ Save"}</button></div></div></article>`}).join(""):'<div class="empty">No businesses match that search yet. Try a different word or category.</div>'
+}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("businessGrid").addEventListener("click",e=>{let b=e.target.closest("button[data-action]");if(!b)return;let item=state.businesses.find(x=>x.id===b.dataset.id);if(!item)return;if(b.dataset.action==="save"){let u=current(),a=state.saved[u.id]||[];state.saved[u.id]=a.includes(item.id)?a.filter(x=>x!==item.id):[...a,item.id];persist();renderListings();renderDashboard();toast(a.includes(item.id)?"Removed from saved":"Business saved")}else showDetails(item)});
+function showDetails(b){$("detailTitle").textContent=b.name;$("detailContent").innerHTML=`<div style="font-size:42px;margin:12px 0">${esc(b.emoji||"🏪")}</div><p class="meta">${esc(b.category)} · ${esc(b.area)}</p><p>${esc(b.description)}</p>${b.phone?`<button class="primary full" id="whatsappBtn">Contact on WhatsApp</button>`:'<p class="muted">This business has not added a contact number yet.</p>'}<button class="outline full" id="detailSave">Save business</button>`;$("detailModal").classList.add("show");$("whatsappBtn")?.addEventListener("click",()=>{let n=b.phone.replace(/\D/g,"");if(n)window.open("https://wa.me/"+n+"?text="+encodeURIComponent("Hello "+b.name+", I found your business on Valkrow Market."),"_blank")});$("detailSave").onclick=()=>{let u=current(),a=state.saved[u.id]||[];state.saved[u.id]=a.includes(b.id)?a.filter(x=>x!==b.id):[...a,b.id];persist();renderListings();renderDashboard();toast("Saved list updated")}}
+$("detailClose").onclick=()=>$("detailModal").classList.remove("show");$("detailModal").addEventListener("click",e=>{if(e.target===$("detailModal"))$("detailModal").classList.remove("show")});
+$("searchBtn").onclick=renderListings;$("search").addEventListener("input",renderListings);
+$("filters").addEventListener("click",e=>{let b=e.target.closest("button[data-cat]");if(!b)return;category=b.dataset.cat;$("filters").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));renderListings()});
+function openDash(){let u=current();if(!u)return;$("dashboard").classList.remove("hidden");$("dashTitle").textContent=u.role==="business"?"Business dashboard":"Your dashboard";$("dashSubtitle").textContent="Welcome, "+u.name+". Manage your Valkrow Market activity.";renderDashboard();$("dashboard").scrollIntoView({behavior:"smooth",block:"start"})}
+function renderDashboard(){let u=current();if(!u)return;let mine=state.businesses.filter(b=>b.owner===u.id);$("myListingCount").textContent=mine.length;$("savedCount").textContent=savedIds().length;$("accountType").textContent=u.role==="business"?"Business":"Customer";$("ownerArea").classList.toggle("hidden",u.role!=="business");$("customerArea").classList.toggle("hidden",u.role==="business");$("myBusinesses").innerHTML=mine.length?mine.map(b=>`<div class="dashitem"><div><strong>${esc(b.name)}</strong><small>${esc(b.category)} · ${esc(b.area)}</small></div><button class="danger" data-delete="${esc(b.id)}">Delete</button></div>`).join(""):"<p class='muted'>You haven't published a listing yet. Use the form above to add your business.</p>";$("savedBusinesses").innerHTML=savedIds().length?savedIds().map(id=>state.businesses.find(b=>b.id===id)).filter(Boolean).map(b=>`<div class="dashitem"><div><strong>${esc(b.name)}</strong><small>${esc(b.category)} · ${esc(b.area)}</small></div><button class="outline" data-open="${esc(b.id)}">View</button></div>`).join(""):"<p class='muted'>You haven't saved any businesses. Tap ☆ Save on a listing to keep it here.</p>"}
+$("myBusinesses").addEventListener("click",e=>{let id=e.target.dataset.delete;if(!id)return;state.businesses=state.businesses.filter(b=>b.id!==id);persist();render();toast("Listing deleted")});
+$("savedBusinesses").addEventListener("click",e=>{let id=e.target.dataset.open;if(id){let b=state.businesses.find(x=>x.id===id);if(b)showDetails(b)}});
+$("businessForm").addEventListener("submit",e=>{e.preventDefault();let u=current();if(!u||u.role!=="business")return;let b={id:"b"+Date.now(),name:$("bizName").value.trim(),category:$("bizCategory").value,area:$("bizArea").value.trim(),description:$("bizDescription").value.trim(),phone:$("bizPhone").value.trim(),emoji:$("bizEmoji").value,owner:u.id};if(!b.name||!b.area||!b.description){toast("Please complete the required fields");return}state.businesses.unshift(b);persist();$("businessForm").reset();render();renderDashboard();toast("Your demo listing is now published!")});
+$("navDash").onclick=openDash;$("closeDash").onclick=()=>$("dashboard").classList.add("hidden");
+function render(){renderListings();if(current())renderDashboard()}
+if(state.currentUser&&current()){enter(current())}
+})();
+</script></body></html>
