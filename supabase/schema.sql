@@ -62,6 +62,10 @@ drop policy if exists "Users can read their own profile" on public.profiles;
 create policy "Users can read their own profile" on public.profiles
 for select to authenticated using (id = (select auth.uid()));
 
+-- Account type is chosen at signup and cannot be self-escalated later.
+revoke update on public.profiles from authenticated;
+grant update (full_name) on public.profiles to authenticated;
+
 drop policy if exists "Users can update their own profile name" on public.profiles;
 create policy "Users can update their own profile name" on public.profiles
 for update to authenticated using (id = (select auth.uid()))
@@ -119,6 +123,7 @@ create policy "Business owners upload images into their folder" on storage.objec
 for insert to authenticated with check (
   bucket_id = 'listing-images'
   and (storage.foldername(name))[1] = (select auth.uid())::text
+  and exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.account_type = 'business')
 );
 
 drop policy if exists "Business owners update their own images" on storage.objects;
