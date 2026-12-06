@@ -10,8 +10,7 @@ create table if not exists public.complaints (
   id uuid primary key default gen_random_uuid(),
   reference_code text not null unique,
   complainant_id uuid references public.profiles(id) on delete set null,
-  is_anonymous boolean not null default false,
-  complainant_contact text,
+  complainant_contact text not null,
   report_type text not null check (report_type in ('seller','buyer','platform','fraud','safety')),
   reason text not null check (char_length(reason) between 2 and 80),
   subject text not null check (char_length(subject) between 4 and 140),
@@ -65,14 +64,13 @@ with check (
   )
 );
 
--- Submission happens through this function so anonymous reports do not retain the
--- reporter's account ID. Anonymous here means anonymous to Valkrow staff as well.
+-- All reports retain the reporter's account ID and contact details for admin follow-up.
+-- The reported person must never be granted access to the complaints table.
 create or replace function public.submit_marketplace_complaint(
   p_report_type text,
   p_reason text,
   p_subject text,
   p_details text,
-  p_is_anonymous boolean default false,
   p_contact text default null,
   p_reported_user_id uuid default null,
   p_reported_listing_id uuid default null
@@ -102,18 +100,20 @@ begin
   if char_length(trim(coalesce(p_details,''))) not between 20 and 4000 then
     raise exception 'Please provide at least 20 characters of detail.';
   end if;
+  if char_length(trim(coalesce(p_contact,''))) < 7 then
+    raise exception 'Please provide a phone number or other reliable contact detail.';
+  end if;
   if p_reported_user_id is not null and p_reported_user_id = v_user then
     raise exception 'You cannot report your own account.';
   end if;
   v_ref := 'VKM-' || upper(substr(replace(gen_random_uuid()::text,'-',''),1,10));
   insert into public.complaints (
-    reference_code, complainant_id, is_anonymous, complainant_contact,
+    reference_code, complainant_id, complainant_contact,
     report_type, reason, subject, details, reported_user_id, reported_listing_id
   ) values (
     v_ref,
-    case when coalesce(p_is_anonymous,false) then null else v_user end,
-    coalesce(p_is_anonymous,false),
-    case when coalesce(p_is_anonymous,false) then null else nullif(trim(p_contact),'') end,
+    v_user,
+    trim(p_contact),
     p_report_type, trim(p_reason), trim(p_subject), trim(p_details),
     p_reported_user_id, p_reported_listing_id
   ) returning id into v_id;
@@ -121,8 +121,8 @@ begin
 end;
 $$;
 
-revoke all on function public.submit_marketplace_complaint(text,text,text,text,boolean,text,uuid,uuid) from public;
-grant execute on function public.submit_marketplace_complaint(text,text,text,text,boolean,text,uuid,uuid) to authenticated;
+revoke all on function public.submit_marketplace_complaint(text,text,text,text,text,uuid,uuid) from public;
+grant execute on function public.submit_marketplace_complaint(text,text,text,text,text,uuid,uuid) to authenticated;
 
 -- Account restrictions are an admin-controlled field; users cannot change it.
 revoke update on public.profiles from authenticated;
