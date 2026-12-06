@@ -1,0 +1,13 @@
+{
+  "appId": "com.valkrow.market",
+  "appName": "Valkrow Market",
+  "webDir": "www",
+  "server": {
+    "url": "https://valkrow-market.netlify.app",
+    "cleartext": false,
+    "allowNavigation": ["valkrow-market.netlify.app"]
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
