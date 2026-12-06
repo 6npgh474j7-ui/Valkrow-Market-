@@ -66,7 +66,7 @@ label{display:block;font-size:13px;font-weight:750;margin:13px 0 6px}input,selec
 </style>
 </head>
 <body>
-<header><div class="logo">Valkrow<span> Market</span></div><div class="head-actions"><button id="navDash" class="secondary hidden">My dashboard</button><button id="navLogout" class="outline hidden">Log out</button></div></header>
+<header><div class="logo">Valkrow<span> Market</span></div><div class="head-actions"><button id="installApp" class="primary hidden" type="button">Install app</button><button id="navDash" class="secondary hidden">My dashboard</button><button id="navLogout" class="outline hidden">Log out</button></div></header>
 <section id="auth">
 <div class="cinematic-intro" aria-label="Valkrow Market: Discover, shop, sell and grow">
   <div class="cinematic-glow"></div>
@@ -226,6 +226,28 @@ this.reset();await loadListings();await loadDashboardData();}catch(err){message(
 async function boot(){try{const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session){user=data.session.user;await refreshProfile();await showApp();}else{showAuth();}}catch(err){showAuth();message("authMessage","Connection issue: "+(err.message||"check your Supabase setup."),true);}}
 client.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){user=null;profile=null;showAuth();}});
 $("searchBtn").addEventListener("click",renderListings);
+
+let deferredInstallPrompt = null;
+const installAppButton = document.getElementById("installApp");
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installAppButton.classList.remove("hidden");
+});
+
+installAppButton.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installAppButton.classList.add("hidden");
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  installAppButton.classList.add("hidden");
+});
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
