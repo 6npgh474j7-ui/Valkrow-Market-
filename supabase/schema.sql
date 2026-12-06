@@ -54,6 +54,17 @@ create table if not exists public.saved_listings (
   primary key (user_id, listing_id)
 );
 
+create index if not exists listings_status_created_at_idx on public.listings (status, created_at desc);
+create index if not exists listings_owner_created_at_idx on public.listings (owner_id, created_at desc);
+
+-- Explicit API privileges; Row Level Security below still controls each row.
+grant usage on schema public to anon, authenticated;
+grant select on public.listings to anon;
+grant select, insert, update, delete on public.listings to authenticated;
+grant select, insert on public.profiles to authenticated;
+grant update (full_name) on public.profiles to authenticated;
+grant select, insert, delete on public.saved_listings to authenticated;
+
 alter table public.profiles enable row level security;
 alter table public.listings enable row level security;
 alter table public.saved_listings enable row level security;
