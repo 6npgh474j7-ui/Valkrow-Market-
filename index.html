@@ -134,7 +134,9 @@ $("complaintForm").addEventListener("submit",async e=>{
  try{const payload={p_report_type:$("complaintType").value,p_reason:$("complaintReason").value,p_subject:$("complaintSubject").value.trim(),p_details:$("complaintDetails").value.trim(),p_contact:$("complaintContact").value.trim(),p_reported_listing_id:$("complaintListing").value||null};
  const {data,error}=await client.rpc("submit_marketplace_complaint",payload); if(error)throw error; const result=Array.isArray(data)?data[0]:data;
  if(!result||!result.complaint_reference)throw new Error("No complaint reference was returned. Please contact Valkrow support.");
- $("complaintForm").reset(); populateComplaintListings(); message("complaintMessage","Your report has been received. Reference: "+result.complaint_reference,false); toast("Private report submitted."); if(profile&&profile.is_admin)await loadAdminComplaints();
+ let emailNotice="";
+ try{const notice=await client.functions.invoke("send-complaint-email",{body:{reference:result.complaint_reference}});if(notice.error){console.error("Complaint email notification failed:",notice.error);emailNotice=" Your report is saved, but the email alert could not be sent.";}else if(notice.data&&notice.data.error){console.error("Complaint email notification failed:",notice.data.error);emailNotice=" Your report is saved, but the email alert could not be sent.";}}catch(noticeError){console.error("Complaint email notification failed:",noticeError);emailNotice=" Your report is saved, but the email alert could not be sent.";}
+ $("complaintForm").reset(); populateComplaintListings(); message("complaintMessage","Your report has been received. Reference: "+result.complaint_reference+"."+emailNotice,false); toast(emailNotice?"Report saved; email alert failed.":"Private report submitted."); if(profile&&profile.is_admin)await loadAdminComplaints();
  }catch(err){message("complaintMessage",err.message||"Could not submit your report.",true);}finally{btn.disabled=false;}
 });
 $("adminComplaintList").addEventListener("change",async e=>{
