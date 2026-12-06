@@ -5,6 +5,14 @@
 <meta name="theme-color" content="#102b55">
 <title>Valkrow Market | Ghana's Business Marketplace</title>
 <meta name="description" content="Discover Ghanaian businesses, products and services on Valkrow Market.">
+<meta name="application-name" content="Valkrow Market">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Valkrow">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--navy:#102b55;--blue:#1d5fae;--gold:#d9b45b;--ink:#17243a;--muted:#68778e;--bg:#f5f8fd;--line:#e3e9f2;--white:#fff;--green:#16794b}
@@ -167,6 +175,15 @@ this.reset();await loadListings();await loadDashboardData();}catch(err){message(
 async function boot(){try{const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session){user=data.session.user;await refreshProfile();await showApp();}else{showAuth();}}catch(err){showAuth();message("authMessage","Connection issue: "+(err.message||"check your Supabase setup."),true);}}
 client.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"){user=null;profile=null;showAuth();}});
 $("searchBtn").addEventListener("click",renderListings);
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js").catch((error) => {
+      console.warn("Valkrow offline support could not be registered:", error);
+    });
+  });
+}
+
 boot();
 })();
 </script>
