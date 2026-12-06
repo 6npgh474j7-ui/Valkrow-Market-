@@ -7,7 +7,7 @@ create table if not exists public.subscription_plans (
   code text primary key,
   name text not null,
   monthly_price_ghs numeric(10,2) not null check (monthly_price_ghs >= 0),
-  product_limit integer not null check (product_limit >= 0),
+  product_limit integer check (product_limit is null or product_limit >= 0),
   description text not null,
   active boolean not null default true,
   created_at timestamptz not null default now()
@@ -17,7 +17,7 @@ insert into public.subscription_plans (code, name, monthly_price_ghs, product_li
 values
   ('starter', 'Market Starter', 0, 5, 'For individuals and businesses getting started'),
   ('growth', 'Market Growth', 25, 30, 'For growing businesses that need more room to sell'),
-  ('elite', 'Market Elite', 50, 100, 'For established businesses seeking greater marketplace capacity')
+  ('elite', 'Market Elite', 50, null, 'For established businesses seeking premium marketplace tools')
 on conflict (code) do update set
   name = excluded.name,
   monthly_price_ghs = excluded.monthly_price_ghs,
