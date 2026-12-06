@@ -27,11 +27,62 @@ label{display:block;font-size:13px;font-weight:750;margin:13px 0 6px}input,selec
 .modal{position:fixed;inset:0;background:#07111dcc;z-index:10;display:none;align-items:center;justify-content:center;padding:14px}.modal.show{display:flex}.modalbox{width:min(100%,490px);max-height:92vh;overflow:auto;background:white;border-radius:18px;padding:21px}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 17px;border-radius:11px;z-index:20;display:none;max-width:90%;text-align:center}.toast.show{display:block}footer{text-align:center;padding:27px;color:var(--muted);font-size:12px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:24px 19px}}
 @media(max-width:500px){header{height:60px;padding:0 12px}.logo{font-size:18px}.head-actions button{font-size:11px;padding:8px}.grid{grid-template-columns:1fr}.searchrow{flex-direction:column}.searchrow button{width:100%}.auth-card{padding:22px}.formgrid{grid-template-columns:1fr}.span2{grid-column:auto}#app{padding:15px 12px 45px}.stat{padding:9px 7px}.stat b{font-size:18px}}
-.help{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:5px}.phonefield{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;background:#f4f7fc;overflow:hidden}.phonefield span{display:flex;align-items:center;padding:0 12px;background:#edf2f9;color:var(--navy);font-weight:850;border-right:1px solid var(--line)}.phonefield input{border:0;border-radius:0;min-width:0;background:white}.setupguide{background:#f4f7fc;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:10px 0 16px}.setupguide strong{color:var(--navy)}.setupguide ol{margin:7px 0 0;padding-left:20px;color:var(--muted);font-size:12px}.productgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.productcard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.productphoto{height:170px;background:#e8eff9 center/cover no-repeat;display:grid;place-items:center;font-size:38px}.productbody{padding:14px}.productbody h3{margin:5px 0;font-size:16px}.productbody p{font-size:13px;color:var(--muted);margin:6px 0 10px;min-height:36px}.productprice{font-weight:900;color:var(--navy);font-size:16px}.productmeta{font-size:11px;color:var(--blue);font-weight:800}@media(max-width:760px){.productgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.productgrid{grid-template-columns:1fr}.productphoto{height:190px}}</style>
+.help{display:block;color:var(--muted);font-size:11px;line-height:1.45;margin-top:5px}.phonefield{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;background:#f4f7fc;overflow:hidden}.phonefield span{display:flex;align-items:center;padding:0 12px;background:#edf2f9;color:var(--navy);font-weight:850;border-right:1px solid var(--line)}.phonefield input{border:0;border-radius:0;min-width:0;background:white}.setupguide{background:#f4f7fc;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:10px 0 16px}.setupguide strong{color:var(--navy)}.setupguide ol{margin:7px 0 0;padding-left:20px;color:var(--muted);font-size:12px}.productgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.productcard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.productphoto{height:170px;background:#e8eff9 center/cover no-repeat;display:grid;place-items:center;font-size:38px}.productbody{padding:14px}.productbody h3{margin:5px 0;font-size:16px}.productbody p{font-size:13px;color:var(--muted);margin:6px 0 10px;min-height:36px}.productprice{font-weight:900;color:var(--navy);font-size:16px}.productmeta{font-size:11px;color:var(--blue);font-weight:800}@media(max-width:760px){.productgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.productgrid{grid-template-columns:1fr}.productphoto{height:190px}}
+/* Valkrow cinematic motion layer */
+#auth{flex-direction:column;gap:18px;padding:24px 14px 34px;overflow:hidden}
+.cinematic-intro{position:relative;isolation:isolate;overflow:hidden;width:min(100%,900px);min-height:245px;border-radius:24px;padding:28px 30px;background:radial-gradient(ellipse at 76% 45%,#245b91 0%,transparent 38%),linear-gradient(115deg,#071a35 0%,#102b55 55%,#173d70 100%);color:#fff;box-shadow:0 20px 55px #102b5528;display:flex;align-items:center}
+.cinematic-intro:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.2;background:linear-gradient(110deg,transparent 30%,#ffffff22 48%,transparent 65%);transform:translateX(-100%);animation:cinematic-sheen 8s ease-in-out infinite}
+.cinematic-copy{position:relative;z-index:2;max-width:390px;animation:cinematic-rise .9s both}
+.cinematic-kicker{font-size:10px;letter-spacing:2.6px;font-weight:900;color:#e6c879}
+.cinematic-copy h2{font-size:clamp(32px,6vw,51px);line-height:.98;letter-spacing:-1.8px;margin:12px 0}
+.cinematic-copy h2 em{font-style:normal;color:#e6c879}
+.cinematic-copy p{margin:12px 0 0;color:#d8e4f4;font-size:13px}
+.cinematic-glow{position:absolute;width:260px;height:260px;right:11%;top:-85px;border-radius:50%;background:#e0b95b20;filter:blur(35px);animation:glow-breathe 6s ease-in-out infinite}
+.cinematic-orbit{position:absolute;border:1px solid #ffffff18;border-radius:50%;right:9%;top:50%;transform:translateY(-50%) rotate(-18deg);width:310px;height:170px}
+.orbit-two{width:360px;height:215px;transform:translateY(-50%) rotate(27deg);border-color:#e6c87928}
+.scene-card{position:absolute;z-index:1;border:1px solid #ffffff30;background:linear-gradient(145deg,#ffffff24,#ffffff0b);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 16px 40px #020b1b55;color:#fff;border-radius:17px}
+.scene-main{right:12%;top:50%;transform:translateY(-50%) rotate(4deg);width:150px;padding:16px;animation:card-drift 6s ease-in-out infinite}
+.scene-emoji{display:grid;place-items:center;width:64px;height:64px;border-radius:16px;background:linear-gradient(145deg,#f2d98e,#c18d37);font-size:34px;margin-bottom:12px}
+.scene-main b{display:block;font-size:15px;line-height:1.15}.scene-main small,.scene-float small{display:block;color:#dce7f5;font-size:10px;margin-top:7px}
+.scene-float{display:grid;place-items:center;min-width:65px;padding:10px 12px;text-align:center;animation:float-gentle 5s ease-in-out infinite}
+.scene-float span{font-size:25px}.scene-left{right:33%;top:18%;transform:rotate(-9deg);animation-delay:-1.3s}.scene-right{right:3%;top:17%;transform:rotate(8deg);animation-delay:-2.5s}.scene-bottom{right:29%;bottom:12%;transform:rotate(7deg);animation-delay:-3.2s}
+.scene-spark{position:absolute;color:#f0d58d;font-size:25px;animation:spark-pulse 3s ease-in-out infinite}.spark-one{right:5%;bottom:18%}.spark-two{right:43%;top:14%;animation-delay:-1.4s}
+.auth-card{position:relative;z-index:2;animation:cinematic-rise .8s .12s both}
+.hero{position:relative;overflow:hidden;isolation:isolate;animation:cinematic-rise .65s both}
+.hero:after{content:"";position:absolute;z-index:-1;right:-45px;top:-100px;width:260px;height:260px;border:1px solid #ffffff22;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05;animation:hero-orbit 18s linear infinite}
+.hero h1{animation:cinematic-rise .8s .1s both}.hero p{animation:cinematic-rise .8s .22s both}
+.bizcard,.productcard{transition:transform .25s ease,box-shadow .25s ease}
+.bizcard:hover,.productcard:hover{transform:translateY(-4px);box-shadow:0 14px 30px #102b5518}
+@keyframes cinematic-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cinematic-sheen{0%,35%{transform:translateX(-110%)}65%,100%{transform:translateX(110%)}}
+@keyframes card-drift{0%,100%{transform:translateY(-50%) rotate(4deg)}50%{transform:translateY(calc(-50% - 9px)) rotate(1deg)}}
+@keyframes float-gentle{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes glow-breathe{0%,100%{opacity:.55;scale:1}50%{opacity:1;scale:1.12}}
+@keyframes spark-pulse{0%,100%{opacity:.45;scale:.85}50%{opacity:1;scale:1.2}}
+@keyframes hero-orbit{to{rotate:360deg}}
+@media(max-width:600px){#auth{padding:15px 12px 28px;gap:14px}.cinematic-intro{min-height:215px;padding:23px 19px;border-radius:20px}.cinematic-copy{max-width:57%}.cinematic-copy h2{font-size:34px}.cinematic-copy p{font-size:11px;max-width:180px}.scene-main{right:10%;width:119px;padding:12px}.scene-emoji{width:49px;height:49px;font-size:27px}.scene-main b{font-size:13px}.scene-left{right:36%;top:13%}.scene-right{right:2%;top:13%}.scene-bottom{right:28%;bottom:8%}.scene-float{min-width:54px;padding:7px}.scene-float span{font-size:21px}.scene-float small{font-size:9px}.cinematic-orbit{right:-3%;width:235px;height:145px}.orbit-two{width:270px;height:180px}}
+@media(prefers-reduced-motion:reduce){.cinematic-intro:after,.cinematic-copy,.cinematic-glow,.scene-main,.scene-float,.scene-spark,.hero,.hero h1,.hero p,.hero:after,.auth-card{animation:none!important;transition:none!important}.bizcard,.productcard{transition:none}}
+
+</style>
 </head>
 <body>
 <header><div class="logo">Valkrow<span> Market</span></div><div class="head-actions"><button id="navDash" class="secondary hidden">My dashboard</button><button id="navLogout" class="outline hidden">Log out</button></div></header>
-<section id="auth"><div class="auth-card">
+<section id="auth">
+<div class="cinematic-intro" aria-label="Valkrow Market: Discover, shop, sell and grow">
+  <div class="cinematic-glow"></div>
+  <div class="cinematic-copy">
+    <span class="cinematic-kicker">GHANA'S MARKETPLACE</span>
+    <h2>Discover. <em>Shop.</em><br>Sell. Grow.</h2>
+    <p>Good finds. Great businesses. All in one place.</p>
+  </div>
+  <div class="cinematic-orbit orbit-one"></div><div class="cinematic-orbit orbit-two"></div>
+  <div class="scene-card scene-main"><span class="scene-emoji">🛍️</span><b>Find something<br>you love</b><small>Explore local finds</small></div>
+  <div class="scene-card scene-float scene-left"><span>👟</span><small>Style</small></div>
+  <div class="scene-card scene-float scene-right"><span>📱</span><small>Tech</small></div>
+  <div class="scene-card scene-float scene-bottom"><span>🧁</span><small>Local gems</small></div>
+  <div class="scene-spark spark-one">✦</div><div class="scene-spark spark-two">✧</div>
+</div>
+<div class="auth-card">
 <div class="mark">V</div><div class="eyebrow">Welcome to</div><h1>Valkrow Market</h1><div class="rule"></div>
 <p>Discover Ghanaian businesses, products and services — all in one place. Create an account or sign in to enter the marketplace.</p>
 <div class="tabs"><button id="loginTab" class="active" type="button">Log in</button><button id="signupTab" type="button">Create account</button></div>
