@@ -44,6 +44,9 @@ jobs:
       - name: Generate Android icons
         run: npx capacitor-assets generate --android
 
+      - name: Prepare Capacitor assets directory
+        run: mkdir -p android/app/src/main/assets
+
       - name: Sync Android project
         run: npx cap sync android
 
