@@ -63,6 +63,23 @@ label{display:block;font-size:13px;font-weight:750;margin:13px 0 6px}input,selec
 @media(max-width:600px){#auth{padding:15px 12px 28px;gap:14px}.cinematic-intro{min-height:215px;padding:23px 19px;border-radius:20px}.cinematic-copy{max-width:57%}.cinematic-copy h2{font-size:34px}.cinematic-copy p{font-size:11px;max-width:180px}.scene-main{right:10%;width:119px;padding:12px}.scene-emoji{width:49px;height:49px;font-size:27px}.scene-main b{font-size:13px}.scene-left{right:36%;top:13%}.scene-right{right:2%;top:13%}.scene-bottom{right:28%;bottom:8%}.scene-float{min-width:54px;padding:7px}.scene-float span{font-size:21px}.scene-float small{font-size:9px}.cinematic-orbit{right:-3%;width:235px;height:145px}.orbit-two{width:270px;height:180px}}
 @media(prefers-reduced-motion:reduce){.cinematic-intro:after,.cinematic-copy,.cinematic-glow,.scene-main,.scene-float,.scene-spark,.hero,.hero h1,.hero p,.hero:after,.auth-card{animation:none!important;transition:none!important}.bizcard,.productcard{transition:none}}
 
+
+/* Private admin complaint workflow */
+.admin-complaint-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:15px 0}
+.admin-count{padding:12px 10px;border-radius:12px;background:#f4f7fc;border:1px solid var(--line);border-top:4px solid #94a3b8}
+.admin-count b{display:block;font-size:22px;color:var(--navy);line-height:1.1}
+.admin-count span{font-size:11px;font-weight:800;color:var(--muted)}
+.admin-count.pending{border-top-color:#d28a18}.admin-count.reviewing{border-top-color:#2876c7}.admin-count.resolved{border-top-color:#168653}.admin-count.rejected{border-top-color:#c44747}
+.admin-complaint-tabs{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.admin-view{background:#edf2f9;color:var(--navy);border:1px solid var(--line);padding:9px 13px}
+.admin-view.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.complaint-card{border-left:5px solid #94a3b8}
+.complaint-card.pending{border-left-color:#d28a18}.complaint-card.reviewing{border-left-color:#2876c7}.complaint-card.resolved{border-left-color:#168653}.complaint-card.rejected{border-left-color:#c44747}
+.complaint-card-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.complaint-status{display:inline-block;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:850;text-transform:capitalize;background:#edf2f9;color:#40516a}
+.complaint-status.pending{background:#fff3d9;color:#8a5700}.complaint-status.reviewing{background:#e6f1ff;color:#14599b}.complaint-status.resolved{background:#e3f5eb;color:#12643d}.complaint-status.rejected{background:#ffebeb;color:#a12e2e}
+.complaint-details{margin:8px 0;white-space:pre-wrap}
+@media(max-width:500px){.admin-complaint-summary{gap:6px}.admin-count{padding:9px 7px}.admin-count b{font-size:19px}.admin-count span{font-size:10px}.admin-view{font-size:12px;padding:9px 10px}}
 </style>
 </head>
 <body>
@@ -140,6 +157,8 @@ label{display:block;font-size:13px;font-weight:750;margin:13px 0 6px}input,selec
  <section id="adminComplaints" class="hidden">
   <div class="sectionhead"><h2>Valkrow admin · Complaints</h2></div>
   <p class="muted" style="font-size:13px">Private reports are visible only to authorised administrators. Review each report fairly before taking action.</p>
+  <div id="adminComplaintSummary" class="admin-complaint-summary"></div>
+  <div class="admin-complaint-tabs"><button type="button" class="admin-view active" data-admin-view="active">Active complaints</button><button type="button" class="admin-view" data-admin-view="history">Resolved & rejected history</button></div>
   <div id="adminComplaintList" class="dashlist">Loading reports…</div>
  </section>
 </section><footer>© 2026 Valkrow Market · A home for Ghanaian businesses</footer>
@@ -181,21 +200,33 @@ function populateComplaintListings(){
  const select=$("complaintListing"); if(!select)return; const current=select.value;
  select.innerHTML='<option value="">Not linked to a listing</option>'+listings.map(b=>'<option value="'+esc(b.id)+'">'+esc(b.name)+' · '+esc(b.town)+'</option>').join(""); if(current)select.value=current;
 }
+let adminComplaintRows=[],adminComplaintView="active";
+function renderAdminComplaints(){
+ const summary=$("adminComplaintSummary"),host=$("adminComplaintList");
+ const counts={pending:0,reviewing:0,resolved:0,rejected:0};
+ adminComplaintRows.forEach(c=>{if(Object.prototype.hasOwnProperty.call(counts,c.status))counts[c.status]++;});
+ summary.innerHTML=["pending","reviewing","resolved","rejected"].map(status=>'<div class="admin-count '+status+'"><b>'+counts[status]+'</b><span>'+status.charAt(0).toUpperCase()+status.slice(1)+'</span></div>').join("");
+ document.querySelectorAll("[data-admin-view]").forEach(btn=>btn.classList.toggle("active",btn.dataset.adminView===adminComplaintView));
+ const rows=adminComplaintRows.filter(c=>adminComplaintView==="active"?(c.status==="pending"||c.status==="reviewing"):(c.status==="resolved"||c.status==="rejected"));
+ if(!rows.length){host.innerHTML=adminComplaintView==="active"?'<p class="muted">No active complaints. New reports will appear here.</p>':'<p class="muted">No resolved or rejected complaints yet. They will be kept here for your records.</p>';return;}
+ host.innerHTML=rows.map(c=>'<article class="dashitem complaint-card '+esc(c.status)+'" style="display:block"><div class="complaint-card-head"><strong>'+esc(c.reference_code)+' · '+esc(c.subject)+'</strong><span class="complaint-status '+esc(c.status)+'">'+esc(c.status)+'</span></div><small>'+esc(c.report_type)+' · '+esc(c.reason)+' · '+new Date(c.created_at).toLocaleString()+'</small><p class="complaint-details">'+esc(c.details)+'</p><p><strong>Reporter contact:</strong> '+esc(c.complainant_contact)+'</p><label>Update status</label><select data-complaint-status="'+esc(c.id)+'"><option value="pending" '+(c.status==="pending"?"selected":"")+' >Pending</option><option value="reviewing" '+(c.status==="reviewing"?"selected":"")+' >Reviewing</option><option value="resolved" '+(c.status==="resolved"?"selected":"")+' >Resolved</option><option value="rejected" '+(c.status==="rejected"?"selected":"")+' >Rejected</option></select></article>').join("");
+}
 async function loadAdminComplaints(){
- if(!profile||!profile.is_admin)return; const host=$("adminComplaintList"); host.textContent="Loading reports…";
+ if(!profile||!profile.is_admin)return;
+ const host=$("adminComplaintList");host.textContent="Loading reports…";
  const {data,error}=await client.from("complaints").select("id,reference_code,complainant_contact,report_type,reason,subject,details,status,created_at").order("created_at",{ascending:false}).limit(100);
  if(error){host.textContent="Could not load reports: "+error.message;return;}
- if(!data||!data.length){host.innerHTML='<p class="muted">No complaints have been submitted yet.</p>';return;}
- host.innerHTML=data.map(c=>'<article class="dashitem" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>'+esc(c.reference_code)+' · '+esc(c.subject)+'</strong><span class="meta">'+esc(c.status)+'</span></div><small>'+esc(c.report_type)+' · '+esc(c.reason)+' · '+new Date(c.created_at).toLocaleString()+'</small><p style="margin:8px 0;white-space:pre-wrap">'+esc(c.details)+'</p><p><strong>Reporter contact:</strong> '+esc(c.complainant_contact)+'</p><label>Update status</label><select data-complaint-status="'+esc(c.id)+'"><option value="pending" '+(c.status==="pending"?"selected":"")+' >Pending</option><option value="reviewing" '+(c.status==="reviewing"?"selected":"")+' >Reviewing</option><option value="resolved" '+(c.status==="resolved"?"selected":"")+' >Resolved</option><option value="rejected" '+(c.status==="rejected"?"selected":"")+' >Rejected</option></select></article>').join("");
+ adminComplaintRows=data||[];
+ renderAdminComplaints();
 }
+document.querySelectorAll("[data-admin-view]").forEach(btn=>btn.addEventListener("click",()=>{adminComplaintView=btn.dataset.adminView;renderAdminComplaints();}));
+
 $("complaintForm").addEventListener("submit",async e=>{
  e.preventDefault(); if(!user)return; const btn=$("complaintSubmit"); btn.disabled=true; message("complaintMessage","Submitting your private report…",false);
  try{const payload={p_report_type:$("complaintType").value,p_reason:$("complaintReason").value,p_subject:$("complaintSubject").value.trim(),p_details:$("complaintDetails").value.trim(),p_contact:$("complaintContact").value.trim(),p_reported_listing_id:$("complaintListing").value||null};
  const {data,error}=await client.rpc("submit_marketplace_complaint",payload); if(error)throw error; const result=Array.isArray(data)?data[0]:data;
  if(!result||!result.complaint_reference)throw new Error("No complaint reference was returned. Please contact Valkrow support.");
- let emailNotice="";
- try{const notice=await client.functions.invoke("send-complaint-email",{body:{reference:result.complaint_reference}});if(notice.error){console.error("Complaint email notification failed:",notice.error);emailNotice=" Your report is saved, but the email alert could not be sent.";}else if(notice.data&&notice.data.error){console.error("Complaint email notification failed:",notice.data.error);emailNotice=" Your report is saved, but the email alert could not be sent.";}}catch(noticeError){console.error("Complaint email notification failed:",noticeError);emailNotice=" Your report is saved, but the email alert could not be sent.";}
- $("complaintForm").reset(); populateComplaintListings(); message("complaintMessage","Your report has been received. Reference: "+result.complaint_reference+"."+emailNotice,false); toast(emailNotice?"Report saved; email alert failed.":"Private report submitted."); if(profile&&profile.is_admin)await loadAdminComplaints();
+ $("complaintForm").reset(); populateComplaintListings(); message("complaintMessage","Your report has been received. Reference: "+result.complaint_reference+".",false); toast("Private report submitted."); if(profile&&profile.is_admin)await loadAdminComplaints();
  }catch(err){message("complaintMessage",err.message||"Could not submit your report.",true);}finally{btn.disabled=false;}
 });
 $("adminComplaintList").addEventListener("change",async e=>{
