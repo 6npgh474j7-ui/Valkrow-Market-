@@ -80,6 +80,52 @@ label{display:block;font-size:13px;font-weight:750;margin:13px 0 6px}input,selec
 .complaint-status.pending{background:#fff3d9;color:#8a5700}.complaint-status.reviewing{background:#e6f1ff;color:#14599b}.complaint-status.resolved{background:#e3f5eb;color:#12643d}.complaint-status.rejected{background:#ffebeb;color:#a12e2e}
 .complaint-details{margin:8px 0;white-space:pre-wrap}
 @media(max-width:500px){.admin-complaint-summary{gap:6px}.admin-count{padding:9px 7px}.admin-count b{font-size:19px}.admin-count span{font-size:10px}.admin-view{font-size:12px;padding:9px 10px}}
+
+/* VALKROW MARKET — premium marketplace visual refresh */
+:root{--navy:#172b27;--blue:#176b58;--gold:#e9a23b;--ink:#182522;--muted:#66736e;--bg:#f7f5ef;--line:#e7e5dc;--white:#fff;--green:#16794b}
+body{background:#f7f5ef;color:#182522}
+header{height:72px;background:#172b27;box-shadow:0 8px 28px #172b2720;padding-left:max(20px,calc((100% - 1240px)/2));padding-right:max(20px,calc((100% - 1240px)/2))}
+.logo{font-size:23px;letter-spacing:-.9px}.logo span{color:#f0b85c}
+.head-actions button{border-radius:999px;padding:10px 16px}
+.primary{background:#176b58;color:#fff}.primary:hover{background:#105342}
+.secondary{background:#f1eee5;color:#172b27}.outline{border-color:#d9ded6;color:#172b27}
+#app{max-width:1280px;padding:28px 22px 70px}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:310px;border-radius:28px;padding:clamp(28px,5vw,58px);background:radial-gradient(ellipse at 83% 25%,#d68a4a55 0,transparent 34%),radial-gradient(ellipse at 72% 100%,#3b8d7455 0,transparent 40%),linear-gradient(118deg,#172b27 0%,#204b40 58%,#176b58 100%);box-shadow:0 22px 55px #18372d24}
+.hero:after{content:"";position:absolute;z-index:-1;width:340px;height:340px;border:1px solid #ffffff24;border-radius:50%;right:7%;top:50%;transform:translateY(-50%);box-shadow:0 0 0 34px #ffffff09,0 0 0 72px #ffffff06}
+.hero .eyebrow{color:#f2bd68;letter-spacing:2.2px}
+.hero h1{font-size:clamp(36px,6vw,62px);max-width:760px;line-height:1.02;letter-spacing:-2.2px;margin:14px 0 13px;text-wrap:balance}
+.hero p{color:#e1ebe5;max-width:560px;font-size:16px;line-height:1.65}
+.searchrow{max-width:760px;margin-top:26px;padding:7px;background:#fff;border-radius:16px;box-shadow:0 12px 35px #081b162b}
+.searchrow input{border:0!important;border-radius:11px!important;padding:14px 15px;background:#fff}
+.searchrow button{background:#f0b85c;color:#172b27;border-radius:11px;padding:13px 22px}
+.sectionhead{margin:38px 0 15px;align-items:center}
+.sectionhead .eyebrow{color:#a66a22;letter-spacing:1.6px}
+.sectionhead h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.8px;color:#172b27}
+#listingCount,#productCount{font-size:12px;font-weight:750;background:#eeece3;border-radius:99px;padding:7px 11px}
+.filters{gap:9px;padding:3px 0 17px}
+.filter{background:#fff;border:1px solid #e3e2d9;color:#45544e;padding:10px 17px;border-radius:999px;transition:all .18s ease}
+.filter.active{background:#172b27;border-color:#172b27;color:#fff;box-shadow:0 5px 14px #172b2722}
+.grid,.productgrid{gap:18px}
+.bizcard,.productcard{border:1px solid #e9e6dc;border-radius:20px;background:#fff;box-shadow:0 5px 20px #172b2708;transition:transform .2s ease,box-shadow .2s ease}
+.bizcard:hover,.productcard:hover{transform:translateY(-4px);box-shadow:0 15px 34px #172b2718}
+.bizcover{height:165px;background:linear-gradient(135deg,#e5eee5,#f7e7d2);font-size:48px}
+.bizbody,.productbody{padding:18px}
+.bizbody h3,.productbody h3{font-size:19px;letter-spacing:-.35px;color:#172b27}
+.bizbody p,.productbody p{line-height:1.55;color:#68756f}
+.meta,.productmeta{color:#9b692c;letter-spacing:.25px}
+.cardbuttons button{border-radius:10px}
+.productphoto{height:205px;background:linear-gradient(135deg,#e8eee6,#f7e7d2);font-size:48px}
+.productprice{color:#176b58;font-size:19px;letter-spacing:-.4px}
+.productbody .primary{border-radius:11px}
+.empty{background:#fffdf8;border:1px dashed #d7d4c9;border-radius:20px;padding:42px 24px}
+.dashpanel{border:1px solid #e7e5dc;border-radius:22px;box-shadow:0 10px 35px #172b270b}
+.stat{background:#f2f0e8}.stat b{color:#176b58}
+.setupguide{background:#f3f2e9;border-color:#e5e2d7}
+footer{color:#7a827c}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.productgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){header{height:64px;padding:0 16px}#app{padding:17px 15px 55px}.hero{min-height:300px;border-radius:22px}.hero:after{right:-120px;opacity:.65}.sectionhead{margin-top:30px}.bizcover{height:145px}.productphoto{height:180px}}
+@media(max-width:500px){header{height:60px;padding:0 12px}.logo{font-size:19px}#app{padding:13px 12px 45px}.hero{padding:27px 20px;min-height:300px}.hero h1{font-size:39px;letter-spacing:-1.6px}.hero p{font-size:14px}.searchrow{gap:5px;padding:5px}.searchrow input{font-size:14px;padding:12px}.searchrow button{padding:12px 15px}.grid,.productgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bizcover{height:116px;font-size:34px}.bizbody,.productbody{padding:12px}.bizbody h3,.productbody h3{font-size:15px}.bizbody p,.productbody p{font-size:12px;min-height:0}.cardbuttons{flex-direction:column}.cardbuttons button{width:100%}.productphoto{height:125px;font-size:34px}.productbody .full{font-size:11px;padding:9px 5px}.productprice{font-size:16px}.sectionhead h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.bizcard,.productcard{transition:none}.bizcard:hover,.productcard:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -113,7 +159,7 @@ label{display:block;font-size:13px;font-weight:750;margin:13px 0 6px}input,selec
 <div class="smallprint muted">Secure account access is provided by Supabase. If email confirmation is enabled, check your inbox after creating an account.</div>
 </div></section>
 <main id="app">
-<section class="hero"><div class="eyebrow">Your marketplace. Your community.</div><h1>Find what you need. Support businesses around you.</h1><p>Explore local shops, services and independent businesses. Compare what they offer and contact them directly.</p><div class="searchrow"><input id="search" placeholder="Search businesses, products or locations…" aria-label="Search"><button id="searchBtn">Search</button></div></section>
+<section class="hero"><div class="eyebrow">Your marketplace. Your community.</div><h1>Discover your next favourite thing.</h1><p>Shop products, discover trusted local businesses and connect directly with sellers across Ghana.</p><div class="searchrow"><input id="search" placeholder="Search businesses, products or locations…" aria-label="Search"><button id="searchBtn">Search</button></div></section>
 <div class="sectionhead"><div><div class="eyebrow">Explore</div><h2>Discover businesses</h2></div><span id="listingCount" class="muted"></span></div>
 <div class="filters" id="filters"><button class="filter active" data-cat="All">All</button><button class="filter" data-cat="Food">Food</button><button class="filter" data-cat="Fashion">Fashion</button><button class="filter" data-cat="Beauty">Beauty</button><button class="filter" data-cat="Electronics">Electronics</button><button class="filter" data-cat="Services">Services</button></div>
 <section class="grid" id="businessGrid"><div class="empty">Loading marketplace…</div></section>
